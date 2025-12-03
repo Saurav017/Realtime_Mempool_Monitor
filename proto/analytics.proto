@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package analytics;
+option go_package = "realtime-mempool-monitor/proto/analytics";
+
+message Empty {}
+
+message Transaction {
+  string hash = 1;
+  string from = 2;
+  string to = 3;
+  string gasPrice = 4;
+  string time = 5;
+}
+
+message LatestTxRequest {
+  int32 limit = 1;
+}
+
+message LatestTxResponse {
+  repeated Transaction txs = 1;
+}
+
+service AnalyticsService {
+  rpc GetLatestTxs (LatestTxRequest) returns (LatestTxResponse);
+}
